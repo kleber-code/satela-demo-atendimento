@@ -4,7 +4,8 @@ from . import views_publico as pub
 from . import views_painel as pn
 
 urlpatterns = [
-    path("", pub.landing, name="landing"),
+    path("", pub.raiz, name="raiz"),
+    path("inicio/", pub.landing, name="landing"),
     path("saude/", pub.saude, name="saude"),
     path("entrar/", pub.entrar, name="entrar"),
     path("entrar/demo/<str:papel>/", pub.entrar_demo, name="entrar_demo"),

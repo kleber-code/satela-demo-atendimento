@@ -21,7 +21,7 @@
     <div class="cartao-mini">
       <b>Do outro lado</b>
       <p class="mudo">Abra a caixa de entrada em outra aba para ver a conversa chegar e responder como atendente.</p>
-      <a class="btn pequeno primario" href="{% url 'entrar' %}" target="_blank" rel="noopener">Abrir caixa de entrada</a>
+      <a class="btn pequeno primario" href="{% url 'caixa' %}" target="_blank" rel="noopener">Abrir caixa de entrada</a>
     </div>
     <p class="mudo pequeno">Atendimento humano: {{ horario }}. {% if aberto %}<span class="ponto on"></span>Aberto agora{% else %}<span class="ponto"></span>Fechado agora{% endif %}</p>
     <button type="button" class="tema-btn lado" data-alternar-tema aria-label="Alternar tema"><svg><use href="#i-moon"/></svg> Tema</button>
