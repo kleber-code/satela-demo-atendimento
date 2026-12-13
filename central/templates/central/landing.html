@@ -2,7 +2,7 @@
 {% block corpo %}
 <header class="topo-pub">
   <a class="marca" href="{% url 'landing' %}"><span class="logo">A</span><span class="marca-txt">Aurora<small>Atendimento IA</small></span></a>
-  <nav><a href="{% url 'demo' %}">Chat do cliente</a><a href="{% url 'entrar' %}">Painel</a><button type="button" class="tema-btn" data-alternar-tema aria-label="Alternar tema"><svg><use href="#i-moon"/></svg></button></nav>
+  <nav><a href="{% url 'demo' %}">Chat do cliente</a><a href="{% url 'caixa' %}">Painel</a><button type="button" class="tema-btn" data-alternar-tema aria-label="Alternar tema"><svg><use href="#i-moon"/></svg></button></nav>
 </header>
 <main id="conteudo" class="landing">
   <section class="hero">
@@ -11,7 +11,7 @@
     <p class="lead">Caixa de entrada estilo WhatsApp, bot treinado na sua base de conhecimento, ações automáticas (pedido, agendamento, chamado) e transferência para humano com resumo da conversa. Veja funcionando em 2 minutos.</p>
     <div class="cta">
       <a class="btn primario grande" href="{% url 'demo' %}">Conversar como cliente</a>
-      <a class="btn grande" href="{% url 'entrar' %}">Abrir a caixa de entrada</a>
+      <a class="btn grande" href="{% url 'caixa' %}">Abrir a caixa de entrada</a>
     </div>
     <p class="mudo pequeno">Sem cadastro. Dados fictícios de uma loja de eletro e tecnologia.{% if not ia_real %} A IA está em modo de respostas pré-definidas nesta instância.{% endif %}</p>
   </section>

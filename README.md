@@ -142,3 +142,7 @@ No seed, algumas conversas aparecem com o selo `WA` apenas para ilustrar o paine
 - O teto de IA e os limites usam contagem no banco; sob concorrência altíssima pode haver pequeno excesso.
 - Polling gera requisições frequentes; para milhares de atendentes simultâneos seria melhor SSE/WebSocket.
 - O CSAT da demo mistura dados de exemplo e avaliações dos visitantes.
+
+## Acesso direto na demonstração
+
+Com `DEMO_MODE=1`, `/` abre a caixa de entrada e quem não tem sessão entra sozinho como atendente; a supervisora fica em `/entrar/` (saia antes). A apresentação está em `/inicio/`. Não há reset periódico dos dados: use `seed_demo --reset`.

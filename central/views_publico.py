@@ -18,6 +18,11 @@ def saude(request):
     return HttpResponse("ok", content_type="text/plain")
 
 
+def raiz(request):
+    """Na demonstração o endereço abre direto no sistema; a apresentação fica em /inicio/."""
+    return redirect("caixa") if settings.DEMO_MODE else landing(request)
+
+
 def landing(request):
     total = Conversa.objects.count()
     bot = Conversa.objects.filter(resolvida_pelo_bot=True).count()
@@ -51,7 +56,7 @@ def entrar_demo(request, papel):
 @require_POST
 def sair(request):
     logout(request)
-    return redirect("landing")
+    return redirect("entrar")
 
 
 # ------------------------------------------------------------------ widget de demonstração
