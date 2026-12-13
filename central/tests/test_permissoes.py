@@ -21,6 +21,22 @@ class PermissoesTest(BaseTest):
         self.conv = atendimento.nova_conversa("Cliente")
         atendimento.registrar_mensagem_cliente(self.conv, "oi")
 
+    def test_visitante_entra_direto_no_sistema(self):
+        r = self.client.get("/", follow=True)
+        self.assertEqual((r.status_code, r.redirect_chain), (200, [(reverse("caixa"), 302)]))
+        self.assertEqual(r.context["user"].username, "demo_atendente")
+        self.assertEqual(self.client.get(reverse("artigo_novo")).status_code, 403)
+
+    def test_entrada_automatica_mantem_o_chat_do_cliente(self):
+        self.client.get(reverse("demo"))
+        sessao = self.client.session
+        sessao["conversa_id"] = self.conv.pk
+        sessao.save()
+        Conversa.objects.filter(pk=self.conv.pk).update(sessao_chave=sessao.session_key)
+        self.client.get(reverse("caixa"))
+        self.assertTrue(self.client.get(reverse("api_mensagens")).json()["mensagens"])
+
+    @override_settings(DEMO_MODE=False)
     def test_rotas_do_painel_exigem_login(self):
         for nome in ROTAS_PROTEGIDAS:
             r = self.client.get(reverse(nome))
