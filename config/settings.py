@@ -150,6 +150,7 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 # --- Modo demonstração ---
 DEMO_MODE = env_bool("DEMO_MODE", True)
 DEMO_ADMIN_PASSWORD = os.environ.get("DEMO_ADMIN_PASSWORD", "")
+SESSION_COOKIE_AGE = 60 * 60 * 24 * (1 if DEMO_MODE else 14)  # demonstração: 1 dia
 
 # --- Satela AI (compatível com OpenAI). Injetadas pela plataforma em produção ---
 SATELA_API_URL = os.environ.get("SATELA_API_URL", "https://api.satela.com.br")

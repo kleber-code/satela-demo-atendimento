@@ -145,4 +145,4 @@ No seed, algumas conversas aparecem com o selo `WA` apenas para ilustrar o paine
 
 ## Acesso direto na demonstração
 
-Com `DEMO_MODE=1`, `/` abre a caixa de entrada e quem não tem sessão entra sozinho como atendente; a supervisora fica em `/entrar/` (saia antes). A apresentação está em `/inicio/`. Não há reset periódico dos dados: use `seed_demo --reset`.
+Com `DEMO_MODE=1`, `/` abre a caixa de entrada e quem não tem sessão entra sozinho como atendente; a supervisora fica em `/entrar/` (saia antes). A apresentação está em `/inicio/`. Todo dia às 04:00 (America/Sao_Paulo) o processo `cron` do `Procfile` (`reset_diario --agendar`, uma réplica) apaga as sessões vencidas e recria os dados. Para rodar na hora: `python manage.py reset_diario`.
